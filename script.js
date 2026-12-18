@@ -53,9 +53,23 @@ function parseCSV(csvText) {
 }
 
 function formatPrice(price) {
-    const numericPrice = parseFloat(price);
+    if (!price) return price;
+    let cleanPrice = String(price).trim();
+    
+    // Se o preço for um número inteiro (ex: "109"), adiciona ",00"
+    if (/^\d+$/.test(cleanPrice)) {
+        cleanPrice += ',00';
+    }
+    // Se contiver vírgula com apenas 1 dígito decimal (ex: "189,9"), adiciona o "0" no final
+    else if (/,\d$/.test(cleanPrice)) {
+        cleanPrice += '0';
+    }
+    
+    const normalizedPrice = cleanPrice.replace(',', '.');
+    const numericPrice = parseFloat(normalizedPrice);
     return isNaN(numericPrice) ? price : numericPrice.toFixed(2).replace('.', ',');
 }
+
 
 function displayShoes(shoes, containerId) {
     const container = document.getElementById(containerId);
